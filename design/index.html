@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fruit sharing</title>
+<meta name="claude:search" content="Playable mock-up of a children's number puzzle screen for an Android phone. The player picks fruit from a tree and shares it equally between hanging baskets, which sink lower as they fill. New puzzles are made for each date. Other screens: choosing a child by badge, a leader board of best weeks, and a parent screen. Late afternoon orchard in apricot, plum and deep green, no words or numerals inside the game. Also known as an equal sharing or first division game.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link href="kit.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#ff9d73;--ink:#431233;--on-ink:#fff0e2;--lattice:#f58a60;--drop:#e06f4b;--sky:#ffc37d;
+--sun:#fff2c4;--sun-core:#ff8b3d;--arc:#fff;--btn:#fff;--btn-edge:#c2553f;--btn-ink:#6b1c3f}
+</style>
+</head>
+<body>
+<main>
+<svg class="lattice" aria-hidden="true"></svg>
+<div class="phone"><div class="screen"><svg id="game" role="group" aria-label="Fruit sharing puzzle"></svg><svg id="board" class="away" role="group" aria-label="Leader board"></svg><svg id="players" class="away" role="group" aria-label="Who is playing"></svg><div id="parents" class="away" role="group" aria-label="Parent screen"></div></div></div>
+<section class="note">
+<div class="switch" role="group" aria-label="Screen">
+<button type="button" id="go-players" data-go="players" aria-pressed="false">Who is playing</button>
+<button type="button" id="go-play" data-go="play" aria-pressed="true">Game</button>
+<button type="button" id="go-leaders" data-go="leaders" aria-pressed="false">Leader board</button>
+<button type="button" id="go-parents" data-go="parents" aria-pressed="false">Parents</button>
+</div>
+<div data-view="players" hidden>
+<h1>Who is playing?</h1>
+<p>The app opens here. A child taps their badge and carries on where they stopped today. Every child has a fruit crate.</p>
+<dl>
+<div><dt>Adding a child</dt><dd>The plus opens the badge maker. The child picks a colour and a pattern, so nobody types a name. Two children cannot have the same badge.</dd></div>
+<div><dt>Up to four children</dt><dd>Each one has their own stars, weeks and place in today's puzzles.</dd></div>
+<div><dt>For parents</dt><dd>The padlock leads to the parent screen.</dd></div>
+</dl>
+<fieldset class="levels"><legend>Try each state</legend>
+<button type="button" data-fresh="0" aria-pressed="true"><b>Family of three</b><span>Sample children</span></button>
+<button type="button" data-fresh="1" aria-pressed="false"><b>First time</b><span>Opens the badge maker</span></button>
+</fieldset>
+</div>
+<div data-view="parents" hidden>
+<h1>Parent screen</h1>
+<p>A sum keeps young children out. Type the answer to go in. This is the only screen with words to translate.</p>
+<dl>
+<div><dt>Sounds</dt><dd>One switch turns off the water, wind and small natural sounds. There is no music.</dd></div>
+<div><dt>Erasing</dt><dd>A parent can erase one child or everyone, and the app always asks first.</dd></div>
+<div><dt>Privacy policy</dt><dd>It opens inside the app, so it works offline. The same text goes on your website for Google Play, with your contact address.</dd></div>
+</dl>
+<fieldset class="levels"><legend>In a hurry?</legend>
+<button type="button" data-open="1" aria-pressed="false"><b>Skip the sum</b><span>Go straight in</span></button>
+</fieldset>
+<p class="small">The stars are samples.</p>
+</div>
+<div data-view="play">
+<h1>Fruit sharing</h1>
+<p>The fruit is ripe. The child picks it all and shares it so that every basket gets the same.</p>
+<dl>
+<div><dt>Practises</dt><dd>Counting and equal sharing, the first step to division. There are no numerals to read.</dd></div>
+<div><dt>When it goes wrong</dt><dd>A fuller basket hangs lower, so the child can see what is unfair and move fruit until the baskets are level.</dd></div>
+<div><dt>New every day</dt><dd>Each date changes the fruit, the amounts and where they start. In every third puzzle, one basket starts too full.</dd></div>
+</dl>
+<fieldset class="day"><legend>See another day</legend>
+<button type="button" id="day-before" data-day="-1" aria-label="Day before"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17"/></svg></button>
+<output id="day" aria-live="polite"></output>
+<button type="button" id="day-after" data-day="1" aria-label="Day after"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17"/></svg></button>
+</fieldset>
+<fieldset class="levels"><legend>Try each level</legend>
+<button type="button" data-level="0"><b>Easy</b><span>Two baskets</span></button>
+<button type="button" data-level="1"><b>Medium</b><span>Three baskets</span></button>
+<button type="button" data-level="2"><b>Hard</b><span>Up to four baskets, two kinds of fruit</span></button>
+</fieldset>
+<p class="small">Playable mock-up. The sound starts after your first tap.</p>
+</div>
+<div data-view="leaders" hidden>
+<h1>Leader board</h1>
+<p>Children collect stars for sharing fruit and try to beat their own best week. Every Monday starts a new week.</p>
+<dl>
+<div><dt>Earning stars</dt><dd>An Easy puzzle gives 1 star, Medium 2 and Hard 3. Each puzzle counts once, so a day is worth 18 stars at most and playing for hours gives no advantage.</dd></div>
+<div><dt>Two boards</dt><dd>The calendar shows the child's last ten weeks, best first. Every week has a page with its own pattern. The house shows children who share this phone, with today's nine puzzles.</dd></div>
+<div><dt>Keeping children safe</dt><dd>Everything stays on the phone, with no names, photos, accounts or chat.</dd></div>
+</dl>
+<fieldset class="levels"><legend>Try each state</legend>
+<button type="button" data-fresh="0" aria-pressed="true"><b>After ten weeks</b><span>Sample scores</span></button>
+<button type="button" data-fresh="1" aria-pressed="false"><b>First week</b><span>What a new child sees</span></button>
+</fieldset>
+<p class="small">Solve puzzles in the game and your stars are added.</p>
+</div>
+</section>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="kit.js"></script>
+<script src="board.js"></script>
+<script src="screens.js"></script>
+<script src="sound.js"></script>
+<script>
+{
+Sound.mix = { water: .14, wind: .6 };
+const SPOTS = [[200, 196], [122, 214], [278, 214], [62, 250], [338, 250], [168, 256], [234, 256], [106, 286], [302, 286], [200, 306], [44, 306], [356, 306], [150, 308], [254, 308], [28, 208]];
+const RIM = 424, BEAM = 352;
+
+// Heavy fruit pulls a basket down more than light fruit. 13 and 8 share no factor, so
+// baskets only hang level when each one has the same number of both kinds.
+const shine = c => `<path fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" d="M-9 -1A9 9 0 0 1 -4 -8"/>`;
+const FRUIT = {
+  pomegranate: { name: 'Pomegranate', weight: 13, art: `<circle r="17" fill="#a3163c"/><circle cx="-1.5" cy="-1.5" r="15" fill="#d92a4d"/><path fill="#a3163c" d="M-7 -20L-3 -14H3L7 -20L4 -11H-4Z"/><path fill="#d92a4d" d="M-7 -21L-3.5 -13H3.5L7 -21L1.5 -16.5L0 -22L-1.5 -16.5Z"/>${shine('#ff8c9b')}` },
+  pear: { name: 'Pear', weight: 13, art: `<path fill="#a9a427" d="M0 -20C7 -20 7 -9 12 -3C19 6 14 18 0 18C-14 18 -19 6 -12 -3C-7 -9 -7 -20 0 -20Z"/><path fill="#dcd84a" d="M-1 -18C5 -18 5 -8 9 -3C15 5 11 15 -1.5 15C-13 15 -17 6 -11 -2C-7 -8 -7 -18 -1 -18Z"/><path stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round" d="M0 -18L3 -25"/><path fill="none" stroke="#fbfab4" stroke-width="4" stroke-linecap="round" d="M-10 5A9 9 0 0 1 -6 -3"/>` },
+  orange: { name: 'Orange', weight: 8, art: `<circle r="16" fill="#d9660a"/><circle cx="-1.5" cy="-1.5" r="14" fill="#ff9420"/><path fill="#4f9a4a" d="M0 -13C2 -23 12 -25 18 -22C15 -13 8 -11 0 -13Z"/>${shine('#ffd08a')}` },
+  lemon: { name: 'Lemon', weight: 8, art: `<path fill="#d8a800" d="M-20 1C-16 -3 -14 -14 0 -14C14 -14 16 -3 20 1C16 5 14 15 0 15C-14 15 -16 5 -20 1Z"/><path fill="#ffdd33" d="M-19 0C-15 -4 -13 -13 -1 -13C11 -13 13 -4 17 0C13 4 11 12 -1 12C-13 12 -15 4 -19 0Z"/><path fill="none" stroke="#fff6b8" stroke-width="4" stroke-linecap="round" d="M-10 -1A9 8 0 0 1 -4 -7"/>` },
+  fig: { name: 'Fig', weight: 8, art: `<path fill="#42184f" d="M0 -20C3 -12 16 -6 16 5C16 13 9 17 0 17C-9 17 -16 13 -16 5C-16 -6 -3 -12 0 -20Z"/><path fill="#8a45a3" d="M-1 -17C1 -10 12 -5 12 4C12 11 7 14 -1.5 14C-9 14 -14 11 -14 4C-14 -5 -3 -10 -1 -17Z"/><path fill="#7fae4a" d="M-3 -14L0 -23L4 -14Z"/><path fill="none" stroke="#cf9de0" stroke-width="4" stroke-linecap="round" d="M-9 4A8 8 0 0 1 -5 -3"/>` }
+};
+const HEAVY = ['pomegranate', 'pear'], LIGHT = ['orange', 'lemon', 'fig'];
+
+// The three puzzles for one date and level. Round 1 starts with every fruit on the tree,
+// round 2 with some already in baskets, round 3 with one basket too full.
+function plan(day, level) {
+  const r = dayRandom('fruit', day, level);
+  let sets;
+  if (level < 2) {
+    const kinds = r.shuffle([...HEAVY, ...LIGHT]);
+    sets = r.shuffle([2, 3, 4, 5]).slice(0, 3).sort().map((n, i) => ({ k: 2 + level, share: [[kinds[i], n]] }));
+  } else {
+    const heavy = r.shuffle(HEAVY), light = r.shuffle(LIGHT);
+    sets = [[2, r.pick([[1, 2], [2, 1], [2, 2], [1, 3], [3, 1]])], [3, r.pick([[1, 1], [1, 2], [2, 1], [2, 2], [1, 3]])], r.pick([[4, [1, 1]], [4, [1, 2]], [4, [2, 1]], [3, [2, 3]], [3, [3, 2]]])]
+      .map(([k, [a, b]], i) => ({ k, share: [[heavy[i % 2], a], [light[i], b]] }));
+  }
+  return sets.map(({ k, share }, round) => {
+    const each = share.reduce((a, s) => a + s[1], 0), spots = r.shuffle(SPOTS);
+    const fruit = r.shuffle(share.flatMap(([kind, n]) => Array(n * k).fill(kind)))
+      .map((kind, i) => ({ kind, x: spots[i][0] + r.int(-4, 4), y: spots[i][1] + r.int(-4, 4), basket: -1 }));
+    const order = r.shuffle([...Array(k).keys()]);
+    let next = 0;
+    const fill = (b, n) => { while (n--) fruit[next++].basket = b; };
+    if (round === 1) { fill(order[0], r.int(1, each - 1)); if (k > 2) fill(order[1], r.int(1, each - 1)); }
+    if (round === 2) fill(order[0], each + r.int(1, 2));
+    return { k, each, share, fruit };
+  });
+}
+
+const clump = (x, y, r, c) => `<path fill="${c}" transform="translate(${x} ${y}) scale(${r / 50})" d="M-48 10C-66 -10 -48 -40 -26 -36C-18 -60 22 -60 28 -36C54 -42 68 -8 48 10C58 34 28 52 8 38C-10 56 -52 44 -48 10Z"/>`;
+const leaves = Array.from({ length: 46 }, (_, i) => {
+  const x = -40 + (i * 97 % 480), y = 158 + (i * 53 % 160), a = i * 71 % 360;
+  return `<path transform="translate(${x} ${y}) rotate(${a})" fill="${i % 3 ? '#3c8a54' : '#86b84e'}" d="M0 -10C7 -5 7 5 0 11C-7 5 -7 -5 0 -10Z"/>`;
+}).join('');
+
+const scene = `
+<defs>
+<linearGradient id="gold" x1="0" y1="-60" x2="0" y2="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb35c"/><stop offset=".45" stop-color="#ffd59a"/><stop offset="1" stop-color="#ff9d8a"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="590" x2="0" y2="780" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f9f3c"/><stop offset="1" stop-color="#4f6b34"/></linearGradient>
+</defs>
+<rect x="-600" y="-400" width="1600" height="1100" fill="url(#gold)"/>
+<path fill="#f0868a" d="M-600 480C-300 400 -100 490 40 452C150 424 230 470 320 446C440 414 640 480 1000 430V800H-600Z"/>
+<path fill="#c25a7c" d="M-600 540C-260 480 -60 556 80 518C200 486 290 540 420 508C560 480 760 550 1000 510V800H-600Z"/>
+${cypress(28, 560, 74, '#96426c', '#7d335d', '#5e2448')}${cypress(52, 566, 52, '#96426c', '#7d335d', '#5e2448')}${cypress(372, 560, 82, '#96426c', '#7d335d', '#5e2448')}
+<path fill="#8e3d68" d="M-600 580C-200 548 100 584 240 560C380 540 700 580 1000 560V900H-600Z"/>
+<rect x="-600" y="598" width="1600" height="900" fill="url(#grass)"/>
+<path fill="#c6c456" d="M-600 598C-200 590 200 602 1000 594V608C500 614 0 604 -600 610Z"/>
+<path fill="#4f6b34" opacity=".55" d="M96 628C150 612 330 616 420 630C500 646 300 660 200 654C130 652 70 642 96 628Z"/>
+<path fill="#6b3320" d="M172 632C186 560 182 440 176 320H228C222 440 222 560 240 632C222 624 210 640 200 632C190 640 184 626 172 632Z"/>
+<path fill="#8f4a2c" d="M172 632C186 560 182 440 176 320H194C196 440 196 560 190 634C184 628 180 628 172 632Z"/>
+${clump(-30, 262, 110, '#1f5c44')}${clump(430, 262, 110, '#1f5c44')}${clump(90, 226, 100, '#1f5c44')}${clump(310, 226, 100, '#1f5c44')}${clump(200, 210, 98, '#1f5c44')}${clump(200, 286, 92, '#1f5c44')}${clump(60, 298, 80, '#1f5c44')}${clump(340, 298, 80, '#1f5c44')}
+${clump(110, 226, 74, '#2f7a50')}${clump(290, 232, 74, '#2f7a50')}${clump(200, 208, 70, '#2f7a50')}${clump(20, 268, 66, '#2f7a50')}${clump(376, 270, 62, '#2f7a50')}${clump(196, 288, 56, '#2f7a50')}
+${leaves}
+<g><rect x="4" y="340" width="16" height="290" fill="#7d3b22"/><rect x="4" y="340" width="7" height="290" fill="#a55a31"/><rect x="380" y="340" width="16" height="290" fill="#7d3b22"/><rect x="380" y="340" width="7" height="290" fill="#a55a31"/>
+<rect x="-8" y="342" width="416" height="18" rx="6" fill="#7d3b22"/><rect x="-8" y="340" width="416" height="11" rx="5" fill="#b96a39"/></g>
+${[[-4, 720, 1], [396, 716, -1]].map(([x, y, f]) => `<g transform="translate(${x} ${y}) scale(${f} 1)">${[-40, -16, 10, 34].map((a, i) => `<path transform="rotate(${a})" fill="${i % 2 ? '#3a5a2e' : '#5f7f35'}" d="M0 40C-16 0 -10 -44 2 -70C14 -44 16 0 0 40Z"/>`).join('')}${petals(24, -34, 8, 15, 6, '#fff')}<circle cx="24" cy="-34" r="4.5" fill="#ff8b3d"/></g>`).join('')}
+`;
+
+function start(g) {
+  const today = plan(g.day, g.level)[g.round], { k, each } = today, total = k * each, limit = Math.max(each + 2, 5);
+  const gap = { 2: 150, 3: 116, 4: 92 }[k], half = k === 4 ? 39 : 46;
+  const back = el('g', { class: 'still' }, g.play), level = el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 11' }, back);
+  const basketLayer = el('g', {}, g.play), fruitLayer = el('g', {}, g.play), front = el('g', { class: 'still' }, g.play);
+  let chosen = null;
+
+  const baskets = Array.from({ length: k }, (_, i) => {
+    const b = { x: 200 + (i - (k - 1) / 2) * gap, items: [], y: RIM, i };
+    b.ropes = el('g', { class: 'still' }, back);
+    b.body = el('g', {}, basketLayer, `<rect x="${-gap / 2}" y="-60" width="${gap}" height="150" fill="transparent"/><ellipse rx="${half}" ry="9" fill="#7a3b1f"/>`);
+    b.face = el('g', {}, front, `<path fill="#c67a33" d="M${-half} 0C${-half} 9 ${half} 9 ${half} 0L${half * .74} 58C${half * .5} 66 ${-half * .5} 66 ${-half * .74} 58Z"/>
+      <path fill="#e8a24f" d="M${-half} 0C${-half} 9 ${half * .5} 10 ${half * .5} 5L${half * .3} 62C0 65 ${-half * .5} 66 ${-half * .74} 58Z"/>
+      <path fill="none" stroke="#a85f22" stroke-width="2.5" d="${[-.7, -.35, 0, .35, .7].map(a => `M${half * a} 6L${half * a * .76} 62`).join('')}M${-half * .92} 22Q0 32 ${half * .92} 22M${-half * .84} 41Q0 51 ${half * .84} 41"/>
+      <path fill="none" stroke="#fbd08a" stroke-width="7" stroke-linecap="round" d="M${-half} 0C${-half + 4} 10 ${half - 4} 10 ${half} 0"/>`);
+    press(b.body, `Basket ${i + 1}, empty`, () => { if (chosen) put(chosen, b); });
+    return b;
+  });
+  const heavy = b => b.items.reduce((a, n) => a + FRUIT[n.kind].weight, 0);
+  function setBasket(b, y) {
+    b.y = y;
+    place(b.body, b.x, y); place(b.face, b.x, y);
+    b.ropes.innerHTML = `<path stroke="#fff0d0" stroke-width="4" fill="none" stroke-linejoin="round" d="M${b.x - half + 2} ${y}L${b.x} ${y - 52}L${b.x + half - 2} ${y}M${b.x} ${y - 52}V${BEAM}"/><circle cx="${b.x}" cy="${BEAM + 2}" r="6" fill="#ffd034"/>`;
+    level.setAttribute('points', baskets.map(b => `${b.x},${b.y + 30}`).join(' '));
+  }
+  baskets.forEach(b => setBasket(b, RIM));
+
+  // Where the nth fruit sits in a heap
+  const seat = (b, i, y) => {
+    const per = half > 40 ? 3 : 2, row = i < per ? 0 : 1 + Math.floor((i - per) / per), c = i < per ? i : (i - per) % per;
+    const count = Math.min(per, b.items.length - (row ? per + (row - 1) * per : 0));
+    return { x: b.x + (c - (count - 1) / 2) * 27 + (row % 2 && count === per ? 5 : 0), y: y - 7 - row * 22, s: .86 };
+  };
+  let moving = 0;
+  async function rest() {
+    const mine = ++moving, run = g.run;
+    const from = baskets.map(b => b.y), to = baskets.map(b => RIM + heavy(b));
+    const fruit = baskets.flatMap((b, i) => b.items.filter(n => !n.held).map((n, j) => ({ n, a: { ...n.at }, z: seat(b, b.items.indexOf(n), to[i]) })));
+    baskets.forEach(b => b.body.setAttribute('aria-label', `Basket ${b.i + 1}, ${b.items.length} fruit`));
+    await tween(300, k => {
+      if (mine !== moving || run !== g.run) return;
+      baskets.forEach((b, i) => setBasket(b, mix(from[i], to[i], k)));
+      fruit.forEach(({ n, a, z }) => { if (!n.held) place(n, mix(a.x, z.x, k), mix(a.y, z.y, k), mix(a.s, z.s, k)); });
+    });
+    if (mine !== moving || run !== g.run || g.busy) return;
+    const same = today.share.every(([t]) => new Set(baskets.map(b => b.items.filter(n => n.kind === t).length)).size === 1);
+    if (same && baskets.reduce((a, b) => a + b.items.length, 0) === total) { fruits.forEach(lock); g.solved(); }
+  }
+  function choose(n) {
+    if (chosen) chosen.querySelector('.pick').setAttribute('opacity', 0);
+    chosen = n;
+    if (n) n.querySelector('.pick').setAttribute('opacity', 1);
+  }
+  function leave(n) { if (n.basket) { n.basket.items = n.basket.items.filter(m => m !== n); n.basket = null; } }
+  function put(n, b) {
+    choose(null);
+    if (b === n.basket) return rest();
+    if (b.items.length >= limit) { n.basket ? rest() : glide(n, n.home); return; }
+    leave(n); n.basket = b; b.items.push(n); sound('basket'); rest();
+  }
+  function home(n) { sound('leaf'); choose(null); leave(n); glide(n, n.home); rest(); }
+
+  const fruits = today.fruit.map(f => {
+    const n = el('g', {}, fruitLayer, `<circle r="26" fill="transparent"/>${FRUIT[f.kind].art}<circle class="pick" r="22" fill="none" stroke="#fff" stroke-width="4" opacity="0"/>`);
+    n.kind = f.kind; n.home = { x: f.x, y: f.y, s: 1 }; n.basket = baskets[f.basket] || null;
+    if (n.basket) n.basket.items.push(n);
+    place(n, f.x, f.y);
+    draggable(n, FRUIT[n.kind].name, {
+      tap: () => n.basket ? home(n) : choose(chosen === n ? null : n),
+      drop: () => {
+        const b = baskets.find(b => Math.abs(b.x - n.at.x) < gap / 2 && n.at.y > 366 && n.at.y < 640);
+        b ? put(n, b) : home(n);
+      }
+    });
+    return n;
+  });
+  // Baskets that start with fruit in them already hang lower
+  baskets.forEach(b => {
+    setBasket(b, RIM + heavy(b));
+    b.items.forEach((n, i) => { const s = seat(b, i, b.y); place(n, s.x, s.y, s.s); });
+    b.body.setAttribute('aria-label', `Basket ${b.i + 1}, ${b.items.length || 'no'} fruit`);
+  });
+  g.fruits = fruits; g.baskets = baskets;
+}
+
+function demo(g) {
+  const n = g.fruits.find(n => !n.basket);
+  const b = [...g.baskets].sort((a, b) => a.items.length - b.items.length)[0];
+  if (n) return g.show([[n.home.x, n.home.y - 40], [n.home.x, n.home.y, 'tap'], [b.x, b.y, 'drag'], [b.x, b.y, 'tap']]);
+  const full = [...g.baskets].sort((a, b) => b.items.length - a.items.length)[0];
+  g.show([[full.x, full.y - 40], [full.x, full.y - 6, 'tap'], [b.x, b.y, 'drag'], [b.x, b.y, 'tap']]);
+}
+
+window.plan = plan;
+const g = Game({ app: true, edge: 'flower', family: sampleFamily, order: 3, scene, start, demo, cheer: ['#fff', '#d92a4d', '#ffd034', '#ff9420'], solvedAt: [200, 440] });
+
+// ---------- leader board: stacked fruit crates in the orchard ----------
+const crates = (x, y, i) => {
+  const kinds = [['pomegranate', 'pomegranate'], ['orange', 'lemon'], ['fig', 'pear']][i], w = 112;
+  let s = kinds.concat(kinds[0]).map((k, j) => `<g transform="translate(${x + [-42, 42, 24][j]} ${y - 4}) scale(.8)">${FRUIT[k].art}</g>`).join('') + `<g transform="translate(${x - 24} ${y - 3}) scale(.8)">${FRUIT[kinds[1]].art}</g>`;
+  for (let t = y; t < 408; t += 44) {
+    s += `<rect x="${x - w / 2}" y="${t}" width="${w}" height="44" fill="#8a4a22"/>` + [2, 16, 30].map(d => `<rect x="${x - w / 2 + 2}" y="${t + d}" width="${w - 4}" height="12" rx="2" fill="${d === 2 ? '#e8a24f' : '#d48d3c'}"/>`).join('') +
+      `<rect x="${x - w / 2}" y="${t}" width="11" height="44" rx="2" fill="#b96a39"/><rect x="${x + w / 2 - 11}" y="${t}" width="11" height="44" rx="2" fill="#a55a31"/>`;
+  }
+  return s;
+};
+const board = Board({
+  g, edge: 'flower', ink: '#431233', podium: crates,
+  scene: `<rect x="-600" y="-400" width="1600" height="1100" fill="url(#gold)"/>
+    <path fill="#f0868a" d="M-600 300C-300 220 -100 310 40 272C150 244 230 290 320 266C440 234 640 300 1000 250V800H-600Z"/>
+    <path fill="#c25a7c" d="M-600 352C-260 292 -60 368 80 330C200 298 290 352 420 320C560 292 760 362 1000 322V800H-600Z"/>
+    ${cypress(139, 376, 66, '#96426c', '#7d335d', '#5e2448')}${cypress(262, 376, 80, '#96426c', '#7d335d', '#5e2448')}
+    <path fill="#8e3d68" d="M-600 380C-200 348 100 384 240 360C380 340 700 380 1000 360V900H-600Z"/>
+    ${clump(-24, 170, 62, '#1f5c44')}${clump(-30, 168, 44, '#2f7a50')}${clump(424, 178, 62, '#1f5c44')}${clump(430, 176, 44, '#2f7a50')}
+    <rect x="-600" y="398" width="1600" height="900" fill="#7b8f38"/><path fill="#c6c456" d="M-600 398H1000V408H-600Z"/><ellipse cx="200" cy="411" rx="196" ry="8" fill="#5b7230"/>`,
+  row: (me, h) => `<rect x="-184" y="${-h / 2 + 4}" width="368" height="${h}" rx="9" fill="#4a5c26"/><rect x="-184" y="${-h / 2}" width="368" height="${h}" rx="9" fill="${me ? '#ffd766' : '#fff0dc'}"/>`
+});
+
+// ---------- who is playing: a hanging crate for each child ----------
+Screens({
+  g, board, edge: 'flower',
+  structure: `<rect x="4" y="196" width="16" height="446" fill="#7d3b22"/><rect x="4" y="196" width="7" height="446" fill="#a55a31"/><rect x="380" y="196" width="16" height="446" fill="#7d3b22"/><rect x="380" y="196" width="7" height="446" fill="#a55a31"/>
+    <rect x="-8" y="198" width="416" height="18" rx="6" fill="#7d3b22"/><rect x="-8" y="196" width="416" height="11" rx="5" fill="#b96a39"/>
+    <path stroke="#fff0d0" stroke-width="4.5" d="${[108, 292].map(x => [-62, 62].map(d => `M${x + d} 206V500`).join('')).join('')}"/>`,
+  spots: [{ x: 108, y: 330 }, { x: 292, y: 330 }, { x: 108, y: 546 }, { x: 292, y: 546 }],
+  stand: (x, y, i) => {
+    const has = i < g.players.length, w = 156, t = y - 60, kinds = [['pomegranate', 'pear'], ['orange', 'fig'], ['lemon', 'pomegranate'], ['fig', 'orange']][i];
+    return (has ? [-52, -18, 18, 52].map((d, j) => `<g transform="translate(${x + d} ${t - 5})">${FRUIT[kinds[j % 2]].art}</g>`).join('') : '') +
+      `<rect x="${x - w / 2}" y="${t}" width="${w}" height="126" rx="4" fill="#8a4a22"/>` + [3, 34, 65, 96].map((d, j) => `<rect x="${x - w / 2 + 3}" y="${t + d}" width="${w - 6}" height="27" rx="3" fill="${j % 2 ? '#d48d3c' : '#e8a24f'}"/>`).join('') +
+      `<rect x="${x - w / 2}" y="${t}" width="13" height="126" rx="3" fill="#b96a39"/><rect x="${x + w / 2 - 13}" y="${t}" width="13" height="126" rx="3" fill="#a55a31"/>`;
+  },
+  scene: `<rect x="-600" y="-400" width="1600" height="1200" fill="url(#gold)"/>
+    <path fill="#f0868a" d="M-600 430C-300 350 -100 440 40 402C150 374 230 420 320 396C440 364 640 430 1000 380V800H-600Z"/>
+    <path fill="#c25a7c" d="M-600 510C-260 450 -60 526 80 488C200 456 290 510 420 478C560 450 760 520 1000 480V800H-600Z"/>
+    <path fill="#8e3d68" d="M-600 580C-200 548 100 584 240 560C380 540 700 580 1000 560V900H-600Z"/>
+    <rect x="-600" y="616" width="1600" height="900" fill="url(#grass)"/><path fill="#c6c456" d="M-600 616H1000V627H-600Z"/><ellipse cx="206" cy="650" rx="150" ry="17" fill="#4f6b34" opacity=".55"/>
+    <path fill="#6b3320" d="M172 650C186 560 182 340 176 140H228C222 340 222 560 240 650C222 642 210 658 200 650C190 658 184 644 172 650Z"/><path fill="#8f4a2c" d="M172 650C186 560 182 340 176 140H194C196 340 196 560 190 652C184 646 180 646 172 650Z"/>
+    ${clump(-20, 110, 110, '#1f5c44')}${clump(420, 110, 110, '#1f5c44')}${clump(90, 80, 104, '#1f5c44')}${clump(310, 80, 104, '#1f5c44')}${clump(200, 100, 110, '#1f5c44')}
+    ${clump(100, 84, 76, '#2f7a50')}${clump(300, 88, 76, '#2f7a50')}${clump(200, 96, 74, '#2f7a50')}${clump(10, 116, 66, '#2f7a50')}${clump(392, 118, 62, '#2f7a50')}<rect x="-600" y="-400" width="1600" height="420" fill="#1f5c44"/>
+    ${[[24, 712, '#fff'], [64, 736, '#ffd034'], [372, 706, '#fff'], [334, 738, '#ffd034']].map(([x, y, c]) => petals(x, y, 8, 13, 5.5, c) + `<circle cx="${x}" cy="${y}" r="4" fill="#ff8b3d"/>`).join('')}`
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Fruit sharing: a wordless puzzle app where a child shares fruit equally between hanging baskets.
+  For children aged 5 to 8, worldwide, Android only. The design is approved (design/index.html); the shared screens are ready in src/shared.
+  Tech stack: Expo SDK 58, React Native 0.88, TypeScript (strict), react-native-svg, Reanimated 4,
+  Gesture Handler 3, expo-audio, AsyncStorage, Vitest. No backend, no Expo Router.
+  Decisions agreed with the user, not to be reopened:
+  - No animals, people, faces or hands in any picture, icon or store image.
+  - Natural sounds only (water, wind, stone, wood, leaves). No music or musical notes.
+  - No accounts, ads, analytics or network calls. Everything is saved on the phone.
+  - No payment for now. All nine daily puzzles are free.
+  - A child is only a badge: no name, age or photo. Up to four children on a phone.
+  - The game has no words. Only the parent screen has text, in English only for the first release.
+  The sister app in the next folder is a separate project. Never edit it from here.
+  The user reads simple English: keep artifacts short and plain.
+
+rules:
+  proposal:
+    - Keep it under one page
+  specs:
+    - Describe what a child or parent sees, not how the code works
+  tasks:
+    - Mark tasks that only the user can do with "(you)"
+    - Every task says how to check it
